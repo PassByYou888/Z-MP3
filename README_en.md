@@ -1,0 +1,103 @@
+# Z-Mp3
+
+> 中文版：[README.md](README.md)
+
+**A standalone pure-Pascal MP3 codec library: MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support, compatible with FPC 3.2.2 and Delphi 13, MIT.**
+
+## What this repository is for
+
+- **Complete MP3 codec capability**: MPEG-1 Layer III encoding (32 / 44.1 / 48 kHz, mono / stereo, CBR 32–320 kbps and VBR) and decoding (MPEG-1 / 2 / 2.5 Layer III, plus the Layer I/II paths sharing the frame header). The facade unit `MP3.pas` provides WAV read/write, stream/file wrappers, MP3 probing, ID3v1/v2 skipping, Xing/LAME gapless information and seeking; `TMP3Encoder` and `TMP3Decoder` are available directly for lower-level control.
+- **Standard RTL only**: 9 `.pas` files + 4 `.inc` files, with no dependency on `Z.Core`, `Z.Define.inc`, Z renderer / raster / server / statistics modules and no external DLL or C library. Add `src\` to the project search path and use it.
+- **Two compilers, verified**: the same source passes 200 regression checks under FPC 3.2.2 / Lazarus 4.8 and Delphi 13 (Win64), and produces byte-identical encoded MP3 and decoded WAV output to the original `Z.MP3` library by SHA-256. Optional SSE2 synthesis kernels have a runtime switch and otherwise fall back to the same portable Pascal path.
+- **Modifiable, sliceable, integrable**: MIT licensed; suitable for copying into desktop tools, command-line programs, server components or learning projects. Clear unit boundaries let you keep only the encoder / decoder / WAV parts you need.
+- **Lower integration cost and token overhead**: this is a finished component after stripping, with its API, verification results and demos already in place. Integrating it into a new project or letting an AI modify it does not require reading the original larger framework.
+
+### When to use it
+
+- Desktop tools, command-line tools and server components that need pure-Pascal MP3 encoding, decoding or WAV ↔ MP3 conversion.
+- Projects that need MP3 only and do not want a large media framework, Z framework sources or external dynamic libraries.
+- Projects sensitive to deployment size, source controllability, cross-compiler compatibility and auditability.
+- Reference implementation for learning MPEG-1 Layer III frame structure, Huffman decoding, MDCT / filterbank processing and dual-compiler Pascal project organization.
+
+If you also need container muxing, playback / capture, streaming or a full media pipeline, this repository does not cover those; choose a larger stack such as Z-MediaKit, MiniAudioPortPascal or FFmpeg. Z-Mp3 can also serve as the MP3 codec layer underneath those systems.
+
+## Standalone component note
+
+Z-Mp3 was originally the `Z.MP3.*` component deeply bound to the Z framework's foundation library. After renaming through Pascal Unit Rewrite and stripping the Z dependencies, it is an independent small project that can be copied, modified, distributed and integrated into any FPC / Lazarus or Delphi project without depending on or pulling in any Z framework unit.
+
+## Algorithm, copyright and patents
+
+> This section is not legal advice. For commercial use, consult a qualified lawyer in your jurisdiction.
+
+- **Copyright and license**: the source code, documentation and build scripts in this repository were written by the author and are released under the MIT License in [`LICENSE`](LICENSE) at the repository root (Copyright (c) 2026 老张). You may use, copy, modify, merge, publish, sublicense and sell it freely, provided the copyright notice and license text are retained in copies or substantial portions.
+- **Format and implementation**: the implementation targets MP3 as defined by ISO/IEC 11172-3 (MPEG-1 Audio) and ISO/IEC 13818-3. This repository does not include the text of those standards, nor the C source code or external libraries of reference implementations such as miniaudio / minimp3; the decoder follows the CC0 miniaudio / minimp3 lineage and its constant tables come from their public reference tables.
+- **Algorithms**: the filterbanks, MDCT, Huffman coding, quantisation and rate control used for MP3 encoding and decoding are public mathematical and engineering methods. Copyright generally protects specific code expression, not abstract algorithms, mathematical formulas or format ideas; the exact treatment varies by jurisdiction, and this note is not a legal guarantee.
+- **Patents**: to the author's knowledge, Fraunhofer's MP3 patent licensing program ended in 2017 and the principal MP3 patents have expired; to the author's knowledge there is no current patent pool requiring royalty payments, and no claim is made that this implementation falls under any valid patent. Patents are territorial and time-limited, so the author cannot guarantee the patent status in any country or region. For large-scale commercial distribution, hardware embedding or entry into patent-active markets, perform your own search or obtain legal advice.
+- **Names and marks**: `Z-Mp3` identifies this independent implementation and does not represent official certification, sponsorship or endorsement by Fraunhofer, ISO/IEC, MPEG or the original Z project; do not market it as an official implementation.
+- **No warranty**: this project is provided "as is", without express or implied warranty; use is at your own risk. See [`LICENSE`](LICENSE).
+
+## Repository layout and usage
+
+```text
+src/                    library: 9 .pas + 4 .inc (codec, facade, tables, optional SSE2)
+  README.md             Chinese technical notes (dependency boundary, pipelines, fixes, limits)
+  README_en.md          English technical notes
+demos/                  6 Lazarus + 6 Delphi GUI demos and the pmmake build script
+  pmmake.pms            generates / refactors all .lpi and .dproj files and builds them
+  README.md             Chinese demo and build notes
+  README_en.md          English demo and build notes
+README.md               Chinese README
+README_en.md            English README (this file)
+LICENSE                 MIT license
+```
+
+**Minimal usage**: add `src\` to the project search path (Lazarus `OtherUnitFiles`, or the Delphi global Library path / command-line `-U`), then:
+
+```pascal
+uses
+  SysUtils, MP3;
+
+var
+  err: string;
+begin
+  if not MP3EncodeWavFile('input.wav', 'output.mp3', 128, err) then
+    WriteLn('encode failed: ', err)
+  else if not MP3DecodeToWavFile('output.mp3', 'decoded.wav', err) then
+    WriteLn('decode failed: ', err);
+end.
+```
+
+**Building and demos**: the repository includes 12 GUI demos (Lazarus `.lfm` + `.pas` and Delphi `.dfm` + `.pas`), all managed by `pmmake` (Z-PasMake) with relative paths only in project files:
+
+```bat
+:: Regenerate the 6 .lpi + 6 .dproj files only
+pmmake demos\pmmake.pms
+
+:: Generate and build Release (Delphi finds library sources via global settings / env)
+set DCC_UnitSearchPath=..\..\..\src
+pmmake demos\pmmake.pms --build --mode=Release
+```
+
+`.dproj` files store no library search path (`emitpaths = off`); alternatively add `src\` to the Delphi global Library path and omit the environment variable. Every demo supports `--selftest` (writes `<exe>_run.log`) and `--shot` (saves a screenshot and exits). See [`demos\README_en.md`](demos/README_en.md) and [`src\README_en.md`](src/README_en.md) for more detail.
+
+## Project status and boundaries
+
+- **Core capability**: ✅ MP3 encoding, MP3 decoding, WAV read/write, frame / MP3 probing, ID3v1/v2 skipping, Xing/LAME gapless information, seeking, stream and file facade APIs, optional SSE2 kernels.
+- **Compiler verification**: ✅ FPC 3.2.2 + Lazarus 4.8 and Delphi 13 (Studio 37.0) Win64; 200 regression checks `200 pass, 0 fail`; encoded MP3 and decoded WAV SHA-256 match the original `Z.MP3` library.
+- **Demo projects**: ✅ 12 demos (6 Lazarus + 6 Delphi) generated / refactored and built through `pmmake`, with `--selftest` 12/12 PASS.
+- **Portability**: ⚠️ only Windows x64 has been tested with both compilers so far; Linux, macOS, FreeBSD, 32-bit x86 and AArch64 keep portable paths or assembly-object build scripts but need your own verification.
+- **Capability boundary**: the encoder supports MPEG-1 Layer III at 32 / 44.1 / 48 kHz mono / stereo only, with a single global gain by default and no active psychoacoustic model, per-band scalefactors or joint stereo; the facade WAV reader accepts mono/stereo only and the writer always emits 16-bit PCM; there is no playback, recording, streaming, container muxing or other audio formats. Full limits are in [`src\README_en.md`](src\README_en.md).
+
+## License
+
+MIT — free to use, copy, modify, distribute, sublicense and sell, provided the copyright and license notices are retained; provided "as is" without warranty. See [`LICENSE`](LICENSE).
+
+## About the author
+
+老张
+
+Author of the Z foundation libraries; long-time Pascal / Delphi / FPC low-level component developer. This repository is a standalone MP3 component extracted from the author's own stack.
+
+Issues, PRs and direct integration are welcome. Please compile and verify it against your actual use case before adopting it.
+
+2026, maintained individually, updated as needed.
