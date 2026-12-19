@@ -1,0 +1,178 @@
+# Z-MP3
+
+> Z-MP3 (library banner: Z-Mp3) is a standalone, pure-Pascal MPEG-1 Layer III (MP3) encoder and decoder with WAV, ID3-skip and Xing/LAME gapless support. It uses only the standard RTL and ships as copyable source for FPC 3.2.2/Lazarus and Delphi 13 under the MIT license.
+>
+> Z-MP3（库内名称 Z-Mp3）是一个独立的纯 Pascal MP3 编解码库，包含 MPEG-1 Layer III 编码器与解码器、WAV 读写、ID3 标签跳过、Xing/LAME 无缝播放信息与定位能力，仅依赖标准 RTL，采用 MIT 许可。
+
+This file is the LLM/agent index for the repository. It summarizes verified facts and points to the source-of-truth files. Read `README_en.md` for the public overview and `src/README_en.md` for implementation notes before changing code.
+
+## Key facts
+
+- Repository: https://github.com/PassByYou888/Z-MP3
+- Library name: `Z-Mp3 (standalone MPEG-1 Layer III encoder + decoder)`
+- Library version: `1.5` (`MP3_LIBRARY_VERSION` in `src/MP3.pas`)
+- License: MIT, Copyright (c) 2026 老张. See `LICENSE`.
+- Language: Object Pascal (Delphi mode under FPC). 9 `.pas` units + 4 `.inc` files.
+- Dependencies: standard RTL only — `System`, `SysUtils`, `Classes`, `Math`. No Z framework dependency, no external DLL, no C library.
+- Verified toolchains: FPC 3.2.2 / Lazarus 4.8 and Delphi 13 (Studio 37.0), Windows x64.
+- Primary entry unit: `src/MP3.pas` (`uses MP3;`) for the high-level facade; `MP3.Encoder.pas` and `MP3.Decoder.pas` for direct control.
+- Integration: add `src/` to the compiler unit search path; do not split `.pas` files from their `.inc` companions.
+- Platform note: only Windows x64 is tested with both compilers; other targets use portable Pascal paths or optional SIMD object build scripts and need verification.
+
+## What it provides
+
+- **MP3 encoding**: MPEG-1 Layer III, 32 / 44.1 / 48 kHz, mono or stereo, CBR 32–320 kbps through the facade; VBR through `TMP3EncoderConfig.VbrTargetSnr` (useful range 20–80 dB SNR target). Produces frame headers, side information, main data with bit reservoir, and an optional Xing/Info frame.
+- **MP3 decoding**: MPEG-1 / 2 / 2.5 Layer III, plus Layer I/II paths that share the frame header. Output is interleaved float32 PCM in `[-1, 1)`.
+- **WAV I/O**: `MP3ReadWavStream` / `MP3WriteWavStream` and file wrappers; facade WAV reader accepts mono/stereo, writer emits 16-bit PCM.
+- **Container helpers**: ID3v2 and trailing ID3v1 skipping, first-frame scanning, Xing/Info and LAME gapless delay/padding detection, PCM cursor and seeking.
+- **Optional acceleration**: SSE2 synthesis kernels on selected x86/x64 targets; a runtime switch selects SSE2 or the reference portable Pascal implementation.
+- **Zero framework baggage**: extracted from the original Z.MP3 component into a standalone library that can be copied, modified and integrated directly.
+
+## When to use it
+
+- Desktop tools, command-line tools or server components that need pure-Pascal MP3 encode/decode or WAV ↔ MP3 conversion.
+- Projects that need MP3 only and do not want FFmpeg, libmad, LAME, a large media framework or runtime DLLs.
+- Byte-level inspection, frame probing, gapless metadata handling or learning MPEG audio internals.
+- Serving as the MP3 codec layer under a larger media system.
+
+## When not to use it
+
+- Need AAC, FLAC, Opus, Vorbis or other codecs — see the sibling Z-AAC, Z-Flac and Z-Opus repositories.
+- Need playback, recording, audio devices, resampling, streaming protocols, container muxing or video.
+- Need a state-of-the-art psychoacoustic encoder comparable to LAME; the built-in encoder is intentionally simple and its quality target is modest.
+- Need an encoder path outside MPEG-1 Layer III at 32/44.1/48 kHz mono/stereo.
+
+## Quick start
+
+```pascal
+uses
+  SysUtils, MP3;
+
+var
+  err: string;
+begin
+  if not MP3EncodeWavFile('input.wav', 'output.mp3', 128, err) then
+    WriteLn('encode failed: ', err)
+  else if not MP3DecodeToWavFile('output.mp3', 'decoded.wav', err) then
+    WriteLn('decode failed: ', err);
+end.
+```
+
+Low-level decode with cursor control (from `src/README_en.md`):
+
+```pascal
+uses MP3.Types, MP3.Decoder;
+
+var
+  dec: TMP3Decoder;
+  res: TMP3Result;
+begin
+  res := TMP3Decoder.InitFile('input.mp3', dec);
+  // read interleaved float32 PCM with dec.ReadPcmFrames(...) and reposition with dec.SeekToPcmFrame(...)
+end;
+```
+
+## Public API map
+
+### Facade — `src/MP3.pas`
+
+- **WAV probing / reading / writing**: `MP3ProbeWavStream`, `MP3ProbeWavSizeStream`, `MP3ProbeWavSizeFile`, `MP3ReadWavStream`, `MP3ReadWavFile`, `MP3WriteWavStream`, `MP3WriteWavFile`; record `TMP3WavInfo`.
+- **Encoding**: `MP3EncodePcm` (interleaved float32 PCM in memory to a stream), `MP3EncodeWavStream`, `MP3EncodeWavFile`; CBR bitrate argument in kbps.
+- **Decoding**: `MP3DecodeToWavStream`, `MP3DecodeToWavFile`, `MP3ProbeMp3Stream`, `MP3ProbeMp3File`.
+- **SIMD control**: `MP3SimdAvailable`, `MP3SetSimdEnabled`, `MP3SimdStatus`. Availability is decided by CPU family and compiler; when unavailable the portable Pascal path is used.
+- **Return convention**: facade functions return `Boolean` and report failure text through `out aError`.
+
+### Encoder — `src/MP3.Encoder.pas`
+
+- `TMP3EncoderConfig`: `SampleRate`, `Channels`, `BitrateKbps`, `WriteInfoFrame`, `VbrTargetSnr`.
+- `TMP3Encoder.Create(const aConfig; out aError)`.
+- `TMP3Encoder.EncodeAll(aPcm: PSingle; aFrames: Integer; aStream: TStream): Integer` consumes interleaved float32 frames and writes MP3 frames.
+- Properties include `IsValid`, `FrameBytes`, `EncodedFrames`, `ShortGranules`, `Config`, `VbrActive`.
+- `WriteInfoFrame = True` prepends a Xing/Info frame and requires the input length up front.
+- `VbrTargetSnr > 0` enables per-frame VBR targeting an SNR over the quantization-error model; `0` keeps CBR.
+
+### Decoder — `src/MP3.Decoder.pas`
+
+- `TMP3Decoder.InitStream`, `InitFile`, `InitMemory` load a stream, skip ID3, parse Xing/Info and LAME tags and set up PCM frame count.
+- `ReadPcmFrames(aDst: PSingle; aFrameCount; out aFramesRead): TMP3Result` writes interleaved float32 samples.
+- `SeekToPcmFrame(aFrameIndex): TMP3Result` repositions the PCM cursor.
+- Properties: `Channels`, `SampleRate`, `LengthInPcmFrames`, `DelayInPcmFrames`, `PaddingInPcmFrames`, `HasGaplessInfo`, `CursorInPcmFrames`.
+- Low-level frame helpers: `MP3DecodeFrame`, `MP3DetectStream`, `MP3StateInit`, `MP3StateSize`.
+- MP3 reconstruction is not bit-exact across implementations; compare with alignment/lag tolerance in tests.
+
+### Supporting units
+
+| Path | Role |
+|---|---|
+| `src/MP3.Types.pas` | Result codes, frame header parsing, `MP3SkipID3v2`, `MP3ScanFirstFrame`, text helpers and `MP3CopyMemory`. |
+| `src/MP3.Tables.pas` + `MP3.Tables.inc` | Shared codec constant tables. |
+| `src/MP3.Huffman.pas` | Huffman codebooks and symbol handling used by encoder/decoder. |
+| `src/MP3.BitWriter.pas` | Encoder bit writer and main-data/bit-reservoir assembly. |
+| `src/MP3.Filterbank.pas` + `MP3.Filterbank.Tables.inc` | Analysis/synthesis filterbank and MDCT/IMDCT kernels. |
+| `src/MP3.Simd.pas`, `MP3.Simd.Obj.inc` | Optional SSE2 synthesis kernels and dispatch; reference Pascal path remains authoritative. |
+| `src/mp3_sse2_*.s`, `.in`, `.obj`, `build_obj.*` | Optional assembly-object build inputs for SIMD-capable x86 targets. |
+| `src/MP3.Define.inc` | Compiler switches shared by the units. |
+
+## Repository index
+
+| Path | What to read it for |
+|---|---|
+| `README.md` | Chinese overview, usage, status and boundaries. |
+| `README_en.md` | English overview, usage, status and boundaries. |
+| `src/README.md` / `src/README_en.md` | Unit map, header/container layer, encoder/decoder pipelines, SIMD switch, fixes, known limitations and verification summary. |
+| `demos/README.md` / `demos/README_en.md` | Demo list, pmmake workflow, runtime switches and UI automation. |
+| `demos/pmmake.pms` | Generates/refactors the 6 Lazarus `.lpi` and 6 Delphi `.dproj` demo projects. |
+| `LICENSE` | MIT license text. |
+| `llms.txt` | This LLM-oriented index. |
+
+## Build and demos
+
+`pmmake` comes from Z-PasMake: https://github.com/PassByYou888/Z-PasMake
+
+```bat
+pmmake demos\pmmake.pms
+set DCC_UnitSearchPath=..\..\..\src
+pmmake demos\pmmake.pms --build --mode=Release
+```
+
+- Lazarus projects live under `demos/lazarus/`; Delphi projects live under `demos/delphi/`.
+- Generated executables: `bin/lazarus/` and `bin/delphi/`; intermediates under `build/<compiler>/<project>/`.
+- `.dproj` files store no library search path (`emitpaths = off`); supply `src/` through the global Delphi Library path, `-U`, or `DCC_UnitSearchPath`.
+- Demos (both compiler trees):
+  - `_990_MP3_HelloWorld` — banner/version/SIMD state plus a short encode/decode tone.
+  - `_991_MP3_Encode` — WAV-to-MP3 encoder with selectable bitrate and progress log.
+  - `_992_MP3_Decode` — MP3-to-WAV decoder with probe and format information.
+  - `_993_MP3_Batch` — batch encode/decode across modes with output comparison.
+  - `_994_MP3_SimdLab` — Pascal vs SSE2 benchmark, sample parity and speed-up.
+  - `_995_MP3_BitrateCurve` — quality curve across bitrates for a test signal.
+- Every demo supports `--selftest` (headless, writes `<exe>_run.log`, last line `RESULT: PASS`, exit code 0) and `--shot` (saves `<exe>_screen.png` and exits).
+
+## Verification and limits
+
+- Documented regression status: 200 / 200 checks pass on FPC 3.2.2 and Delphi 13 Win64; encoded MP3 and decoded WAV SHA-256 match the original `Z.MP3` library.
+- Documented demo status: 12 / 12 demos pass `--selftest`.
+- Encoder scope: MPEG-1 Layer III only, 32/44.1/48 kHz, mono/stereo, single global gain by default; no active psychoacoustic model, no per-band scalefactors in the default build, no joint stereo. The quality target is an early simple encoder, not LAME.
+- Short blocks: short blocks and their start/stop transition windows are implemented but switched off by default (`MP3EncoderShortThreshold = 0.0`); the default bitstream is the long-block path. Enabling the short-block threshold changes the stream and should be validated separately.
+- Decoder scope: Layer III for MPEG-1/2/2.5 plus Layer I/II frame paths; no multichannel, no S/PDIF, no container demux beyond ID3/Xing handling.
+- Facade WAV reader accepts mono/stereo only; WAV writer emits 16-bit PCM. No playback, recording, streaming, resampling or container muxing.
+- Verify on your own target compiler/OS before production use; consult `src/README_en.md` "Known limitations" for the full list.
+
+## License and patents
+
+- Code, documentation and build scripts: **MIT** (`LICENSE`). Retain copyright and license notices in copies or substantial portions.
+- Implementation targets ISO/IEC 11172-3 and ISO/IEC 13818-3. The repository does not bundle standards text or the C source of miniaudio/minimp3; the decoder follows their CC0 lineage.
+- The author states that the principal MP3 patents expired and Fraunhofer's licensing program ended in 2017, but patents are territorial and time-limited; perform your own searches for commercial distribution, hardware embedding or patent-active markets. This is not legal advice.
+
+## Related projects
+
+- Z-Flac — pure Pascal native FLAC encoder/decoder: https://github.com/PassByYou888/Z-Flac
+- Z-Opus — pure Pascal CELT-only Opus and Ogg Opus: https://github.com/PassByYou888/Z-Opus
+- Z-AAC — pure Pascal AAC-LC encoder/decoder with ADTS and M4A: https://github.com/PassByYou888/Z-AAC
+- Z-PasMake / pmmake — Pascal project generator and builder: https://github.com/PassByYou888/Z-PasMake
+- Larger stacks for playback, capture, containers or more codecs: Z-MediaKit https://github.com/PassByYou888/Z-MediaKit , MiniAudioPortPascal https://github.com/PassByYou888/MiniAudioPortPascal , FFmpeg https://ffmpeg.org/
+
+## Keywords / aliases
+
+English: Z-MP3, Z-Mp3, ZMP3, pure Pascal MP3, MPEG-1 Layer III, MP3 encoder, MP3 decoder, CBR, VBR, Xing header, LAME gapless, ID3 skip, WAV to MP3, MP3 to WAV, seek, streaming API, Object Pascal, Delphi, Free Pascal, FPC, Lazarus, no DLL, zero dependencies, standalone audio codec, MIT.
+
+中文：Z-MP3、Z-Mp3、纯 Pascal MP3、MPEG-1 Layer III、MP3 编码器、MP3 解码器、CBR、VBR、Xing 头、LAME 无缝播放、ID3 跳过、WAV 转 MP3、MP3 转 WAV、帧探测、定位、流接口、Object Pascal、Delphi、Free Pascal、FPC、Lazarus、无外部 DLL、零依赖、MIT 许可。
