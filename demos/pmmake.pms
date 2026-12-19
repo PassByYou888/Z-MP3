@@ -1,0 +1,54 @@
+# ===========================================================================
+# Z-Mp3 demo build script (pascal make / pmmake)
+#
+#   pmmake demos\pmmake.pms --build --mode=Release
+#
+# The script discovers every demo main source under lazarus\ (.lpr) and
+# delphi\ (.dpr), regenerates all twelve .lpi / .dproj project files beside
+# them, and can build the projects.  Every path is relative to this script's
+# folder, so a copy of the repository builds wherever it is placed.
+#
+# Delphi unit search paths intentionally stay out of the .dproj files: this
+# repository is built with the Delphi global library path, or with the
+# DCC_UnitSearchPath environment variable set to ..\..\..\src (relative to
+# each project folder).  See demos\README.md and README.md.
+# ===========================================================================
+
+defaults begin
+  # LCL for .lfm demos, VCL for .dfm demos, console otherwise.
+  kind        = auto;
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+
+  # The library lives in ..\src relative to this script.  Lazarus .lpi files
+  # always embed it as a relative search path; Delphi .dproj files must not
+  # carry unit search paths (emitpaths = off), because the Delphi build uses
+  # global compiler settings instead.
+  unitpath    = '..\src';
+  emitpaths   = off;
+  scan        = off;
+end
+
+# Lazarus / FPC demos: .lpr -> .lpi, built with lazbuild.
+discover 'lazarus' begin
+  depth    = 3;
+  kinds    = lpi;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  output   = 'bin\lazarus';
+  intdir   = '..\..\build\lazarus\${project}';
+end
+
+# Delphi / VCL demos: .dpr -> .dproj, built with msbuild.
+discover 'delphi' begin
+  depth    = 3;
+  kinds    = dproj;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  output   = 'bin\delphi';
+  intdir   = '..\..\build\delphi\${project}';
+end
