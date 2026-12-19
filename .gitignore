@@ -1,0 +1,22 @@
+# Build outputs
+demos/bin/
+demos/build/
+demos/Temp/
+
+# Compiler intermediate files
+*.ppu
+*.o
+*.or
+*.rst
+*.compiled
+*.dcu
+*.dcp
+*.dsk
+*.identcache
+*.local
+*.stat
+*.exe
+*.dbg
+*.map
+*.log
+*_screen.png
