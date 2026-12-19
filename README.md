@@ -1,1 +1,103 @@
-# Z-MP3
+# Z-Mp3
+
+> English version: [README_en.md](README_en.md)
+
+**一个独立的纯 Pascal MP3 编解码库：MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME，兼容 FPC 3.2.2 与 Delphi 13，MIT。**
+
+## 这个仓库有什么用
+
+- **完整 MP3 编解码能力**：提供 MPEG-1 Layer III 编码（32 / 44.1 / 48 kHz，单声道 / 立体声，CBR 32–320 kbps 与 VBR）与解码（MPEG-1 / 2 / 2.5 Layer III，含同帧头的 Layer I/II 路径）；门面单元 `MP3.pas` 提供 WAV 读写、流 / 文件包装、MP3 探针、ID3v1/v2 跳过、Xing/LAME 无缝信息与 Seek；底层可直接使用 `TMP3Encoder`、`TMP3Decoder`。
+- **只依赖标准 RTL**：9 个 `.pas` + 4 个 `.inc`，不依赖 `Z.Core`、`Z.Define.inc`、Z 渲染 / 光栅 / 服务器 / 统计模块，也不链接外部 DLL 或 C 库；把 `src\` 加入工程搜索路径即可使用。
+- **双编译器、可验证**：同一份源码在 FPC 3.2.2 / Lazarus 4.8 与 Delphi 13（Win64）下通过 200 项回归检查，并与原 `Z.MP3` 库保持编码 / 解码输出的 SHA-256 一致；可选 SSE2 合成内核带运行时开关，未启用时走同一套可移植 Pascal 路径。
+- **可修改、可裁剪、可集成**：MIT 许可，适合直接拷进桌面工具、命令行程序、服务端组件或学习工程；单元边界清晰，可以只保留需要的编码 / 解码 / WAV 部分。
+- **降低集成成本与 token 开销**：这是一个剥离后的完善组件，接口、验证结论和演示都已就绪；接入新项目或让 AI 继续修改时，不需要重新阅读原有大体系。
+
+### 适用场景
+
+- 需要纯 Pascal 的 MP3 编码、解码或 WAV ↔ MP3 转换的桌面工具、命令行工具与服务端组件。
+- 只需要 MP3 能力，不想引入大型媒体框架、Z 体系源码或外部动态库的项目。
+- 对部署体积、源码可控性、跨编译器兼容性和可审计性敏感的项目。
+- 作为学习 MPEG-1 Layer III 帧结构、Huffman 解码、MDCT / 滤波器组与双编译器 Pascal 工程组织的参考实现。
+
+如果还需要容器封装、播放 / 采集、推流或复杂媒体管线，本仓库不承担这些职责，应选择更完整的体系，例如 Z-MediaKit、MiniAudioPortPascal 或 FFmpeg。Z-Mp3 也可以作为这些体系底层的 MP3 编解码组件使用。
+
+## 独立组件说明
+
+Z-Mp3 原本是 Z 系中深度绑定基础库的 `Z.MP3.*` 组件；经过 Pascal Unit Rewrite 改名与 Z 系剥离后，它成为一个独立小项目，可以直接复制、修改、分发并集成到任意 FPC / Lazarus 或 Delphi 工程中，不依赖也不再引入 Z 体系的任何单元。
+
+## 算法、著作权与专利说明
+
+> 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
+
+- **著作权与许可**：本仓库的源码、文档与构建脚本由作者编写，按根目录 [`LICENSE`](LICENSE) 中的 MIT 协议发布（Copyright (c) 2026 老张）。你可以自由使用、复制、修改、合并、发布、再许可和销售，只需在副本或重要部分保留版权声明与许可文本。
+- **格式与实现**：实现对象是由 ISO/IEC 11172-3（MPEG-1 Audio）与 ISO/IEC 13818-3 定义的 MP3 格式。本仓库不包含这些标准文档的原文，也不包含 miniaudio / minimp3 等参考实现的 C 源码或外部库；解码器算法遵循 CC0 的 miniaudio / minimp3 血统，常量表取自其公开参考表。
+- **算法**：MP3 编码与解码涉及的滤波器组、MDCT、Huffman 编码、量化与码率控制都是公开的数学与工程方法。著作权通常保护具体代码表达，不延及抽象算法、数学公式或格式思想；不同法域的具体认定不同，本说明不构成法律保证。
+- **专利**：就作者所知，Fraunhofer 的 MP3 专利许可计划已于 2017 年结束，主要相关专利已到期；就作者所知未发现需要支付许可费的现行专利池，也不主张本实现落入任何有效专利。专利具有地域性和时效性，作者无法对任何国家或地区的专利状况作保证；计划大规模商业分发、硬件嵌入或进入专利活跃市场时，请自行检索或寻求法律意见。
+- **名称与标识**：`Z-Mp3` 用于表明这是一个独立实现，不代表 Fraunhofer、ISO/IEC、MPEG 或 Z 系原项目的官方认证、赞助或背书，请勿以官方实现的名义宣传。
+- **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
+
+## 仓库结构与使用
+
+```text
+src/                    库本体：9 个 .pas + 4 个 .inc（编解码、门面、常量表、可选 SSE2）
+  README.md             中文技术笔记（依赖边界、流水线、修复记录、限制）
+  README_en.md          English technical notes
+demos/                  6 个 Lazarus + 6 个 Delphi GUI demo，以及 pmmake 构建脚本
+  pmmake.pms            生成 / 重构全部 .lpi 与 .dproj 并构建
+  README.md             中文演示与构建说明
+  README_en.md          English demo and build notes
+README.md               中文说明（本文件）
+README_en.md            英文说明
+LICENSE                 MIT 许可证
+```
+
+**最小使用方式**：把 `src\` 加入工程搜索路径（Lazarus 的 `OtherUnitFiles`，或 Delphi 的全局 Library path / 命令行 `-U`），然后：
+
+```pascal
+uses
+  SysUtils, MP3;
+
+var
+  err: string;
+begin
+  if not MP3EncodeWavFile('input.wav', 'output.mp3', 128, err) then
+    WriteLn('encode failed: ', err)
+  else if not MP3DecodeToWavFile('output.mp3', 'decoded.wav', err) then
+    WriteLn('decode failed: ', err);
+end.
+```
+
+**构建与演示**：仓库附带 12 个界面 demo（Lazarus `.lfm` + `.pas` 与 Delphi `.dfm` + `.pas`），全部由 `pmmake`（Z-PasMake）管理，工程文件只使用相对路径：
+
+```bat
+:: 只重新生成 6 个 .lpi + 6 个 .dproj
+pmmake demos\pmmake.pms
+
+:: 生成并构建 Release（Delphi 通过全局库路径 / 环境变量找到库源码）
+set DCC_UnitSearchPath=..\..\..\src
+pmmake demos\pmmake.pms --build --mode=Release
+```
+
+`.dproj` 不写入库搜索路径（`emitpaths = off`）；也可在 Delphi 全局 Library path 中加入 `src\` 后省略环境变量。每个 demo 支持 `--selftest`（结果写 `<exe>_run.log`）与 `--shot`（自动截图后退出）。更多细节见 [`demos\README.md`](demos/README.md) 与 [`src\README.md`](src/README.md)。
+
+## 项目状态与边界
+
+- **核心能力**：✅ MP3 编码、MP3 解码、WAV 读写、帧头 / MP3 探针、ID3v1/v2 跳过、Xing/LAME 无缝信息、Seek、流与文件门面 API、可选 SSE2 内核。
+- **编译器验证**：✅ FPC 3.2.2 + Lazarus 4.8、Delphi 13（Studio 37.0）Win64；200 项回归检查 `200 pass, 0 fail`；编码 MP3 与解码 WAV 的 SHA-256 与原 `Z.MP3` 库一致。
+- **演示工程**：✅ 12 个 demo（6 Lazarus + 6 Delphi）由 `pmmake` 统一生成 / 重构并构建通过，`--selftest` 12/12 PASS。
+- **跨平台**：⚠️ 当前仅 Windows x64 完成双编译器实测；Linux、macOS、FreeBSD、32 位 x86、AArch64 等目标保留可移植路径或汇编对象生成脚本，但需自行验证。
+- **能力边界**：编码器仅支持 MPEG-1 Layer III 的 32 / 44.1 / 48 kHz 单声道 / 立体声，默认单全局增益，无启用的心理声学模型、按带缩放因子或联合立体声；门面 WAV 读取仅单声道 / 立体声，写出固定 16 位 PCM；不提供播放、录制、流媒体、容器封装或其他音频格式。完整限制见 [`src\README.md`](src/README.md)。
+
+## 许可证
+
+MIT —— 允许自由使用、复制、修改、分发、再许可与销售，仅需保留版权声明与许可文本；软件按“现状”提供，不附带担保。详见 [`LICENSE`](LICENSE)。
+
+## 关于作者
+
+老张
+
+Z 系基础库作者，长期使用 Pascal / Delphi / FPC 编写底层组件；本仓库是从自用体系中剥离出来的独立 MP3 组件。
+
+欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
+
+2026，个人维护，按需更新。
