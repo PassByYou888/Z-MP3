@@ -11,14 +11,12 @@ Both trees have the same user-facing behaviour, the same `--selftest` / `--shot`
 
 ## Demo list
 
-| Folder | What it demonstrates |
-|---|---|
-| `_990_MP3_HelloWorld` | shows the library banner, version and SIMD state, then encodes and decodes a short test tone |
-| `_991_MP3_Encode` | WAV-to-MP3 encoder with selectable bitrate and progress log |
-| `_992_MP3_Decode` | MP3-to-WAV decoder with probe and format information |
-| `_993_MP3_Batch` | batch encode/decode across modes, compares decoded output with the source |
-| `_994_MP3_SimdLab` | Pascal vs SSE2 kernel benchmark, checks sample parity and reports speed-up |
-| `_995_MP3_BitrateCurve` | encodes a multi-partial test signal at several bitrates and prints a quality curve |
+- `_990_MP3_HelloWorld`: shows the library banner, version and SIMD state, then encodes and decodes a short test tone.
+- `_991_MP3_Encode`: WAV-to-MP3 encoder with selectable bitrate and progress log.
+- `_992_MP3_Decode`: MP3-to-WAV decoder with probe and format information.
+- `_993_MP3_Batch`: batch encode/decode across modes, compares decoded output with the source.
+- `_994_MP3_SimdLab`: Pascal vs SSE2 kernel benchmark, checks sample parity and reports speed-up.
+- `_995_MP3_BitrateCurve`: encodes a multi-partial test signal at several bitrates and prints a quality curve.
 
 Each folder contains the form unit (`*_Frm.pas` + `.lfm`/`.dfm`), the main project file, and for Delphi the resource files (`.rc` + `.RES`). The shared helper unit `_MP3_Demo_Common.pas` sits beside the demo folders in each tree.
 
