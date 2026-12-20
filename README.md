@@ -65,6 +65,7 @@ demos/                  6 个 Lazarus + 6 个 Delphi GUI demo，以及 pmmake �
   pmmake.pms            生成 / 重构全部 .lpi 与 .dproj 并构建
   README.md             中文演示与构建说明
   README_en.md          English demo and build notes
+  screenshots/          6 张 q50 JPG 界面截图（首页 README 末尾直接展示）
 README.md               中文说明（本文件）
 README_en.md            英文说明
 LICENSE                 MIT 许可证
@@ -120,3 +121,33 @@ Z 系基础库作者，长期使用 Pascal / Delphi / FPC 编写底层组件；�
 欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
 
 2026，个人维护，按需更新。
+
+---
+
+## 全部 Demo 界面截图
+
+以下截图来自仓库自带的 MP3 GUI 实验台（Lazarus 与 Delphi 两套工程共享同一套界面与行为，共 12 个工程、6 类界面），已用 MemoryRaster 光栅库转为质量 50 的 JPG，保存在 `demos\screenshots\`。每张图同时对应 Lazarus 与 Delphi 两个同名工程。
+
+**_990_MP3_HelloWorld**：入门自检台，显示库名、版本与 SIMD 状态，编码并解码一段 440 Hz 测试音。
+
+![](demos/screenshots/_990_MP3_HelloWorld.jpg)
+
+**_991_MP3_Encode**：WAV 转 MP3 编码台，可选码率并实时显示进度日志。
+
+![](demos/screenshots/_991_MP3_Encode.jpg)
+
+**_992_MP3_Decode**：MP3 转 WAV 解码台，显示探针与格式信息。
+
+![](demos/screenshots/_992_MP3_Decode.jpg)
+
+**_993_MP3_Batch**：多模式批量编码/解码，并与源信号比较结果。
+
+![](demos/screenshots/_993_MP3_Batch.jpg)
+
+**_994_MP3_SimdLab**：Pascal 与 SSE2 内核基准，检查样本一致性并报告加速比。
+
+![](demos/screenshots/_994_MP3_SimdLab.jpg)
+
+**_995_MP3_BitrateCurve**：在多个码率下编码多分音测试信号并输出质量曲线。
+
+![](demos/screenshots/_995_MP3_BitrateCurve.jpg)
