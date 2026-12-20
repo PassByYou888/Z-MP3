@@ -165,13 +165,13 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 ## Related projects
 
-Z audio family note: the Z-* codec repositories below have no code dependency on each other (each is a standalone zero-dependency library) yet belong to one technical whole; MiniAudioPortPascal is the application-level framework that gathers all four codec libraries (MP3 / AAC / FLAC / Opus) with the MiniAudio engine.
+Z audio/video family note: the repositories below have no mandatory code dependency on each other (each codec library is standalone) yet belong to one technical whole — the application frameworks gather the codec libraries into a complete pure-Pascal media stack. This repo (Z-MP3) is a basic audio support library; MiniAudioPortPascal is the application-level audio framework that gathers all four audio codecs with the MiniAudio engine; Z-MediaKit is the audio/video application framework that gathers the H.264/H.265 video codecs and the MP3/AAC/FLAC/Opus audio codecs with MP4/MKV/FLAC containers, playback and RTSP/RTMP streaming.
 
-- Z-Flac — pure Pascal native FLAC encoder/decoder: https://github.com/PassByYou888/Z-Flac
-- Z-Opus — pure Pascal CELT-only Opus and Ogg Opus: https://github.com/PassByYou888/Z-Opus
-- Z-AAC — pure Pascal AAC-LC encoder/decoder with ADTS and M4A: https://github.com/PassByYou888/Z-AAC
-- Z-PasMake / pmmake — Pascal project generator and builder: https://github.com/PassByYou888/Z-PasMake
-- Larger stacks for playback, capture, containers or more codecs: Z-MediaKit https://github.com/PassByYou888/Z-MediaKit , MiniAudioPortPascal https://github.com/PassByYou888/MiniAudioPortPascal , FFmpeg https://ffmpeg.org/
+- Application frameworks: Z-MediaKit — audio/video container, playback and streaming framework (gathers H.264/H.265 video codecs + MP3/AAC/FLAC/Opus audio codecs in its dep/, MP4/MKV/FLAC containers, native player, RTSP/RTMP): https://github.com/PassByYou888/Z-MediaKit ; MiniAudioPortPascal — application-level Pascal audio framework (unified MA.* stack with MiniAudio engine + four audio codecs): https://github.com/PassByYou888/MiniAudioPortPascal
+- Basic video support libraries: Z-H264 — pure Pascal H.264 Baseline codec: https://github.com/PassByYou888/Z-H264 ; Z-H265 — pure Pascal H.265/HEVC intra-IRAP codec (shares Z.h264.Common/Stats/Types from Z-H264): https://github.com/PassByYou888/Z-H265
+- Basic audio support libraries (standalone, mutually independent): Z-MP3 — pure Pascal MP3 encoder/decoder: https://github.com/PassByYou888/Z-MP3 ; Z-AAC — pure Pascal AAC-LC encoder/decoder with ADTS and M4A: https://github.com/PassByYou888/Z-AAC ; Z-Flac — pure Pascal native FLAC encoder/decoder: https://github.com/PassByYou888/Z-Flac ; Z-Opus — pure Pascal CELT-only Opus and Ogg Opus: https://github.com/PassByYou888/Z-Opus
+- Build tool: Z-PasMake / pmmake — Pascal project generator and builder: https://github.com/PassByYou888/Z-PasMake
+- External reference: FFmpeg https://ffmpeg.org/
 
 ## Keywords / aliases
 
