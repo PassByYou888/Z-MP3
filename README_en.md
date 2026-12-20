@@ -25,6 +25,16 @@ If you also need container muxing, playback / capture, streaming or a full media
 
 Z-Mp3 was originally the `Z.MP3.*` component deeply bound to the Z framework's foundation library. After renaming through Pascal Unit Rewrite and stripping the Z dependencies, it is an independent small project that can be copied, modified, distributed and integrated into any FPC / Lazarus or Delphi project without depending on or pulling in any Z framework unit.
 
+## Related projects: the Z audio family
+
+The Z audio family consists of four **basic audio support libraries** (Z-MP3, Z-AAC, Z-Flac, Z-Opus) and one **application framework** (MiniAudioPortPascal). The four codec components have **no code dependency on each other**: each is a zero-dependency standalone repository that can be used on its own, yet they belong to one technical whole. MiniAudioPortPascal is the **application framework** that gathers the MP3 / AAC / FLAC / Opus codec libraries together with the MiniAudio engine, playback/capture, mixing and spatial audio into a ready-to-use application-level audio framework. This repository (Z-MP3) is one of those **basic audio support libraries**, handling a single audio format as the underlying codec component inside MiniAudioPortPascal.
+
+- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — application-level Pascal audio framework that gathers the four basic MP3 / AAC / FLAC / Opus codec libraries with the MiniAudio engine into one unified `MA.*` audio stack.
+- **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** (this repository) — standalone pure-Pascal MP3 codec library (MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support).
+- **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** — standalone pure-Pascal AAC-LC codec library (ADTS / M4A / WAV I/O).
+- **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** — standalone pure-Pascal native FLAC codec library.
+- **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** — standalone pure-Pascal Opus (CELT-only) and Ogg Opus codec library.
+
 ## Algorithm, copyright and patents
 
 > This section is not legal advice. For commercial use, consult a qualified lawyer in your jurisdiction.
