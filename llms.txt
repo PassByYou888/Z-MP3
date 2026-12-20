@@ -139,6 +139,8 @@ pmmake demos\pmmake.pms --build --mode=Release
 - Generated executables: `bin/lazarus/` and `bin/delphi/`; intermediates under `build/<compiler>/<project>/`.
 - `.dproj` files store no library search path (`emitpaths = off`); supply `src/` through the global Delphi Library path, `-U`, or `DCC_UnitSearchPath`.
 - Demos (both compiler trees):
+
+- Demo screenshots: 6 quality-50 JPGs in `demos/screenshots/` (one per UI layout; each represents the same-named Lazarus and Delphi project) are embedded with captions at the end of `README.md` and `README_en.md`.
   - `_990_MP3_HelloWorld` — banner/version/SIMD state plus a short encode/decode tone.
   - `_991_MP3_Encode` — WAV-to-MP3 encoder with selectable bitrate and progress log.
   - `_992_MP3_Decode` — MP3-to-WAV decoder with probe and format information.
