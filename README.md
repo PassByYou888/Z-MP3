@@ -25,15 +25,24 @@
 
 Z-Mp3 原本是 Z 系中深度绑定基础库的 `Z.MP3.*` 组件；经过 Pascal Unit Rewrite 改名与 Z 系剥离后，它成为一个独立小项目，可以直接复制、修改、分发并集成到任意 FPC / Lazarus 或 Delphi 工程中，不依赖也不再引入 Z 体系的任何单元。
 
-## 相关项目：Z 系音频技术体系
+## 相关项目：Z 系音视频技术体系
 
-Z 系音频体系由四个**基础音频支持库**（Z-MP3、Z-AAC、Z-Flac、Z-Opus）和一个**应用框架**（MiniAudioPortPascal）组成。四个编解码组件之间**没有代码依赖**，各自都是零依赖的独立仓库，可以单独复制使用，但它们在技术体系上同属一个整体。MiniAudioPortPascal 作为其中的**应用框架**，把 MP3 / AAC / FLAC / Opus 四个编解码库连同 MiniAudio 引擎、播放与采集、混音和空间音效集结在一起，形成拿来就能用的应用级音频框架；本仓库（Z-MP3）就是其中的**基础音频支持库**，只解决一种音频格式的编解码，在 MiniAudioPortPascal 中作为底层编解码组件使用。
+Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库**和**基础音频支持库**组成。各仓库之间**没有强制代码依赖**，都能单独复制使用；但在技术体系上它们同属一个整体，由上层应用框架把编解码库集结成一套完整的纯 Pascal 媒体栈。
 
-- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 应用级 Pascal 音频框架：把 MP3 / AAC / FLAC / Opus 四个基础编解码库与 MiniAudio 引擎整合为一套统一的 `MA.*` 音频栈。
-- **[Z-MP3](https://github.com/PassByYou888/Z-MP3)**（本仓库） —— 独立的纯 Pascal MP3 编解码库（MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME）。
-- **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** —— 独立的纯 Pascal AAC-LC 编解码库（支持 ADTS / M4A / WAV 读写）。
-- **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** —— 独立的纯 Pascal 原生 FLAC 编解码库。
-- **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** —— 独立的纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库。
+- **音视频应用框架（上层，集结编解码库）**
+  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** —— 纯 Pascal 音视频容器、播放与流媒体框架：原生完成 MP4 / MKV / FLAC 的封装与解封装，调度 H.264 / H.265 视频编解码与 MP3 / AAC / FLAC / Opus 音频编解码（在 `dep/` 中以 `Z.*` 原名随库提供），支持 RTSP / RTMP 推流拉流和以音频为主时钟的原生播放器。
+  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 应用级 Pascal 音频框架：把 MP3 / AAC / FLAC / Opus 四个基础音频编解码库（以 `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*` 形态）连同 MiniAudio 引擎、播放与采集、混音和空间音效集结为一套统一的 `MA.*` 音频栈。
+- **基础视频支持库（视频编解码，独立仓库）**
+  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 Baseline 编解码库：Annex-B 裸流读写门面、片级并行多线程编码、多线程解码、Win64 x64 SIMD，GPL-3.0-or-later。
+  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** —— 纯 Pascal H.265/HEVC 帧内 IRAP 编解码库：Annex-B 裸流读写门面、16x16 CTB 帧内编码与解码、片级并行多线程和帧级批解码、Win64 x64 SIMD，GPL-3.0-or-later。
+- **基础音频支持库（音频编解码，四个库互不依赖）**
+  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** —— 独立的纯 Pascal MP3 编解码库（MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME）。
+  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** —— 独立的纯 Pascal AAC-LC 编解码库（支持 ADTS / M4A / WAV 读写）。
+  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** —— 独立的纯 Pascal 原生 FLAC 编解码库。
+  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** —— 独立的纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库。
+- **构建工具**：**[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** —— 上述仓库的演示工程统一由 pmmake 生成与构建。
+
+**本仓库在体系中的位置**：本仓库（Z-MP3）是**基础音频支持库**，只解决一种音频格式的编解码；四个基础音频库之间互不依赖。把它们集结成应用级音频框架的是 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)；把音频编解码与视频（[Z-H264](https://github.com/PassByYou888/Z-H264)、[Z-H265](https://github.com/PassByYou888/Z-H265)）连同 MP4 / MKV / FLAC 容器封装、播放与 RTSP / RTMP 推拉流连成一体的是 [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)（其 `dep/` 中以 `Z.MP3.*` / `Z.AAC.*` / `Z.FLAC.*` / `Z.Opus.*` 形态带入这些音频编解码单元）。
 
 ## 算法、著作权与专利说明
 
