@@ -65,6 +65,7 @@ demos/                  6 Lazarus + 6 Delphi GUI demos and the pmmake build scri
   pmmake.pms            generates / refactors all .lpi and .dproj files and builds them
   README.md             Chinese demo and build notes
   README_en.md          English demo and build notes
+  screenshots/          6 quality-50 JPG UI screenshots (shown at the end of the root README)
 README.md               Chinese README
 README_en.md            English README (this file)
 LICENSE                 MIT license
@@ -120,3 +121,33 @@ Author of the Z foundation libraries; long-time Pascal / Delphi / FPC low-level 
 Issues, PRs and direct integration are welcome. Please compile and verify it against your actual use case before adopting it.
 
 2026, maintained individually, updated as needed.
+
+---
+
+## All demo screenshots
+
+These screenshots come from the bundled MP3 GUI labs (the Lazarus and Delphi projects share the same UI and behaviour: 12 projects covering 6 UI layouts). They were converted to quality-50 JPG with the MemoryRaster library and stored under `demos\screenshots\`. Each image stands for both the Lazarus and the Delphi project of the same name.
+
+**_990_MP3_HelloWorld**: quick-start self-test showing the library name, version and SIMD state, then encoding and decoding a 440 Hz test tone.
+
+![](demos/screenshots/_990_MP3_HelloWorld.jpg)
+
+**_991_MP3_Encode**: WAV-to-MP3 encoder with selectable bitrate and a live progress log.
+
+![](demos/screenshots/_991_MP3_Encode.jpg)
+
+**_992_MP3_Decode**: MP3-to-WAV decoder with probe and format information.
+
+![](demos/screenshots/_992_MP3_Decode.jpg)
+
+**_993_MP3_Batch**: batch encoding/decoding across modes and comparison of decoded output with the source.
+
+![](demos/screenshots/_993_MP3_Batch.jpg)
+
+**_994_MP3_SimdLab**: Pascal versus SSE2 kernel benchmark checking sample parity and reporting the speed-up.
+
+![](demos/screenshots/_994_MP3_SimdLab.jpg)
+
+**_995_MP3_BitrateCurve**: encodes a multi-partial test signal at several bitrates and plots the quality curve.
+
+![](demos/screenshots/_995_MP3_BitrateCurve.jpg)
