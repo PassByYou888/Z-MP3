@@ -151,3 +151,19 @@ These screenshots come from the bundled MP3 GUI labs (the Lazarus and Delphi pro
 **_995_MP3_BitrateCurve**: encodes a multi-partial test signal at several bitrates and plots the quality curve.
 
 ![](demos/screenshots/_995_MP3_BitrateCurve.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Audio Codec & Speech (S16)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 12,481
+- Physical lines: 16,323
+- Code files: 43
+- Language breakdown: Pascal 12,011 (96.2%); ASM 281 (2.3%); Shell/Bat/PS 189 (1.5%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
