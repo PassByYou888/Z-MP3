@@ -6,6 +6,8 @@
 
 **一个独立的纯 Pascal MP3 编解码库：MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME，兼容 FPC 3.2.2 与 Delphi 13，MIT。**
 
+---
+
 ## 这个仓库有什么用
 
 - **完整 MP3 编解码能力**：提供 MPEG-1 Layer III 编码（32 / 44.1 / 48 kHz，单声道 / 立体声，CBR 32–320 kbps 与 VBR）与解码（MPEG-1 / 2 / 2.5 Layer III，含同帧头的 Layer I/II 路径）；门面单元 `MP3.pas` 提供 WAV 读写、流 / 文件包装、MP3 探针、ID3v1/v2 跳过、Xing/LAME 无缝信息与 Seek；底层可直接使用 `TMP3Encoder`、`TMP3Decoder`。
@@ -23,28 +25,13 @@
 
 如果还需要容器封装、播放 / 采集、推流或复杂媒体管线，本仓库不承担这些职责，应选择更完整的体系，例如 Z-MediaKit、MiniAudioPortPascal 或 FFmpeg。Z-Mp3 也可以作为这些体系底层的 MP3 编解码组件使用。
 
+---
+
 ## 独立组件说明
 
 Z-Mp3 原本是 Z 系中深度绑定基础库的 `Z.MP3.*` 组件；经过 Pascal Unit Rewrite 改名与 Z 系剥离后，它成为一个独立小项目，可以直接复制、修改、分发并集成到任意 FPC / Lazarus 或 Delphi 工程中，不依赖也不再引入 Z 体系的任何单元。
 
-## 相关项目：Z 系音视频技术体系
-
-Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库**和**基础音频支持库**组成。各仓库之间**没有强制代码依赖**，都能单独复制使用；但在技术体系上它们同属一个整体，由上层应用框架把编解码库集结成一套完整的纯 Pascal 媒体栈。
-
-- **音视频应用框架（上层，集结编解码库）**
-  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** —— 纯 Pascal 音视频容器、播放与流媒体框架：原生完成 MP4 / MKV / FLAC 的封装与解封装，调度 H.264 / H.265 视频编解码与 MP3 / AAC / FLAC / Opus 音频编解码（在 `dep/` 中以 `Z.*` 原名随库提供），支持 RTSP / RTMP 推流拉流和以音频为主时钟的原生播放器。
-  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 应用级 Pascal 音频框架：把 MP3 / AAC / FLAC / Opus 四个基础音频编解码库（以 `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*` 形态）连同 MiniAudio 引擎、播放与采集、混音和空间音效集结为一套统一的 `MA.*` 音频栈。
-- **基础视频支持库（视频编解码，独立仓库）**
-  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 Baseline 编解码库：Annex-B 裸流读写门面、片级并行多线程编码、多线程解码、Win64 x64 SIMD，GPL-3.0-or-later。
-  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** —— 纯 Pascal H.265/HEVC 帧内 IRAP 编解码库：Annex-B 裸流读写门面、16x16 CTB 帧内编码与解码、片级并行多线程和帧级批解码、Win64 x64 SIMD，GPL-3.0-or-later。
-- **基础音频支持库（音频编解码，四个库互不依赖）**
-  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** —— 独立的纯 Pascal MP3 编解码库（MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME）。
-  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** —— 独立的纯 Pascal AAC-LC 编解码库（支持 ADTS / M4A / WAV 读写）。
-  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** —— 独立的纯 Pascal 原生 FLAC 编解码库。
-  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** —— 独立的纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库。
-- **构建工具**：**[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** —— 上述仓库的演示工程统一由 pmmake 生成与构建。
-
-**本仓库在体系中的位置**：本仓库（Z-MP3）是**基础音频支持库**，只解决一种音频格式的编解码；四个基础音频库之间互不依赖。把它们集结成应用级音频框架的是 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)；把音频编解码与视频（[Z-H264](https://github.com/PassByYou888/Z-H264)、[Z-H265](https://github.com/PassByYou888/Z-H265)）连同 MP4 / MKV / FLAC 容器封装、播放与 RTSP / RTMP 推拉流连成一体的是 [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)（其 `dep/` 中以 `Z.MP3.*` / `Z.AAC.*` / `Z.FLAC.*` / `Z.Opus.*` 形态带入这些音频编解码单元）。
+---
 
 ## 算法、著作权与专利说明
 
@@ -56,6 +43,8 @@ Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库
 - **专利**：就作者所知，Fraunhofer 的 MP3 专利许可计划已于 2017 年结束，主要相关专利已到期；就作者所知未发现需要支付许可费的现行专利池，也不主张本实现落入任何有效专利。专利具有地域性和时效性，作者无法对任何国家或地区的专利状况作保证；计划大规模商业分发、硬件嵌入或进入专利活跃市场时，请自行检索或寻求法律意见。
 - **名称与标识**：`Z-Mp3` 用于表明这是一个独立实现，不代表 Fraunhofer、ISO/IEC、MPEG 或 Z 系原项目的官方认证、赞助或背书，请勿以官方实现的名义宣传。
 - **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
+
+---
 
 ## 仓库结构与使用
 
@@ -102,6 +91,8 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 `.dproj` 不写入库搜索路径（`emitpaths = off`）；也可在 Delphi 全局 Library path 中加入 `src\` 后省略环境变量。每个 demo 支持 `--selftest`（结果写 `<exe>_run.log`）与 `--shot`（自动截图后退出）。更多细节见 [`demos\README.md`](demos/README.md) 与 [`src\README.md`](src/README.md)。
 
+---
+
 ## 项目状态与边界
 
 - **核心能力**：✅ MP3 编码、MP3 解码、WAV 读写、帧头 / MP3 探针、ID3v1/v2 跳过、Xing/LAME 无缝信息、Seek、流与文件门面 API、可选 SSE2 内核。
@@ -110,19 +101,64 @@ pmmake demos\pmmake.pms --build --mode=Release
 - **跨平台**：⚠️ 当前仅 Windows x64 完成双编译器实测；Linux、macOS、FreeBSD、32 位 x86、AArch64 等目标保留可移植路径或汇编对象生成脚本，但需自行验证。
 - **能力边界**：编码器仅支持 MPEG-1 Layer III 的 32 / 44.1 / 48 kHz 单声道 / 立体声，默认单全局增益，无启用的心理声学模型、按带缩放因子或联合立体声；门面 WAV 读取仅单声道 / 立体声，写出固定 16 位 PCM；不提供播放、录制、流媒体、容器封装或其他音频格式。完整限制见 [`src\README.md`](src/README.md)。
 
+---
+
 ## 许可证
 
 MIT —— 允许自由使用、复制、修改、分发、再许可与销售，仅需保留版权声明与许可文本；软件按“现状”提供，不附带担保。详见 [`LICENSE`](LICENSE)。
 
-## 关于作者
+---
 
-老张
+## 相关项目：Z 系音视频技术体系
 
-Z 系基础库作者，长期使用 Pascal / Delphi / FPC 编写底层组件；本仓库是从自用体系中剥离出来的独立 MP3 组件。
+Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库**和**基础音频支持库**组成。各仓库之间**没有强制代码依赖**，都能单独复制使用；但在技术体系上它们同属一个整体，由上层应用框架把编解码库集结成一套完整的纯 Pascal 媒体栈。
 
-欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
+- **音视频应用框架（上层，集结编解码库）**
+  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** —— 纯 Pascal 音视频容器、播放与流媒体框架：原生完成 MP4 / MKV / FLAC 的封装与解封装，调度 H.264 / H.265 视频编解码与 MP3 / AAC / FLAC / Opus 音频编解码（在 `dep/` 中以 `Z.*` 原名随库提供），支持 RTSP / RTMP 推流拉流和以音频为主时钟的原生播放器。
+  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 应用级 Pascal 音频框架：把 MP3 / AAC / FLAC / Opus 四个基础音频编解码库（以 `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*` 形态）连同 MiniAudio 引擎、播放与采集、混音和空间音效集结为一套统一的 `MA.*` 音频栈。
+- **基础视频支持库（视频编解码，独立仓库）**
+  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 Baseline 编解码库：Annex-B 裸流读写门面、片级并行多线程编码、多线程解码、Win64 x64 SIMD，GPL-3.0-or-later。
+  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** —— 纯 Pascal H.265/HEVC 帧内 IRAP 编解码库：Annex-B 裸流读写门面、16x16 CTB 帧内编码与解码、片级并行多线程和帧级批解码、Win64 x64 SIMD，GPL-3.0-or-later。
+- **基础音频支持库（音频编解码，四个库互不依赖）**
+  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** —— 独立的纯 Pascal MP3 编解码库（MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME）。
+  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** —— 独立的纯 Pascal AAC-LC 编解码库（支持 ADTS / M4A / WAV 读写）。
+  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** —— 独立的纯 Pascal 原生 FLAC 编解码库。
+  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** —— 独立的纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库。
+- **构建工具**：**[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** —— 上述仓库的演示工程统一由 pmmake 生成与构建。
 
-2026，个人维护，按需更新。
+**本仓库在体系中的位置**：本仓库（Z-MP3）是**基础音频支持库**，只解决一种音频格式的编解码；四个基础音频库之间互不依赖。把它们集结成应用级音频框架的是 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)；把音频编解码与视频（[Z-H264](https://github.com/PassByYou888/Z-H264)、[Z-H265](https://github.com/PassByYou888/Z-H265)）连同 MP4 / MKV / FLAC 容器封装、播放与 RTSP / RTMP 推拉流连成一体的是 [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)（其 `dep/` 中以 `Z.MP3.*` / `Z.AAC.*` / `Z.FLAC.*` / `Z.Opus.*` 形态带入这些音频编解码单元）。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 音频编解码与语音体系（S16）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：12,481 行
+- 物理行：16,323 行
+- 代码文件：43 个
+- 语言构成：Pascal 12,011 行（96.2%）；ASM 281 行（2.3%）；Shell/Bat/PS 189 行（1.5%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 180,803 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 3,616,060 tokens、输出约 1,446,424 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥71.60（$10.08）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥154（$21.70）
+- GPT（GPT-6.2 Sol）：约 ¥154（$21.70）
 
 ---
 
@@ -156,30 +192,12 @@ Z 系基础库作者，长期使用 Pascal / Delphi / FPC 编写底层组件；�
 
 ---
 
-## 技术体系构成
+## 关于作者
 
-按项目源码文件归类：
+老张
 
-- 音频编解码与语音体系（S16）
+Z 系基础库作者，长期使用 Pascal / Delphi / FPC 编写底层组件；本仓库是从自用体系中剥离出来的独立 MP3 组件。
 
-## 代码量统计
+欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
 
-- 代码行（非空、非注释）：12,481 行
-- 物理行：16,323 行
-- 代码文件：43 个
-- 语言构成：Pascal 12,011 行（96.2%）；ASM 281 行（2.3%）；Shell/Bat/PS 189 行（1.5%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 180,803 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 3,616,060 tokens、输出约 1,446,424 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥71.60（$10.08）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥154（$21.70）
-- GPT（GPT-6.2 Sol）：约 ¥154（$21.70）
+2026，个人维护，按需更新。
