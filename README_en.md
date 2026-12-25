@@ -2,7 +2,7 @@
 
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
-> 中文版：[README.md](README.md)
+> Chinese version: [README.md](README.md)
 
 **A standalone pure-Pascal MP3 codec library: MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support, compatible with FPC 3.2.2 and Delphi 13, MIT.**
 
@@ -37,7 +37,7 @@ Z-Mp3 was originally the `Z.MP3.*` component deeply bound to the Z framework's f
 
 > This section is not legal advice. For commercial use, consult a qualified lawyer in your jurisdiction.
 
-- **Copyright and license**: the source code, documentation and build scripts in this repository were written by the author and are released under the MIT License in [`LICENSE`](LICENSE) at the repository root (Copyright (c) 2026 老张). You may use, copy, modify, merge, publish, sublicense and sell it freely, provided the copyright notice and license text are retained in copies or substantial portions.
+- **Copyright and license**: the source code, documentation and build scripts in this repository were written by the author and are released under the MIT License in [`LICENSE`](LICENSE) at the repository root (Copyright (c) 2026 Lao Zhang). You may use, copy, modify, merge, publish, sublicense and sell it freely, provided the copyright notice and license text are retained in copies or substantial portions.
 - **Format and implementation**: the implementation targets MP3 as defined by ISO/IEC 11172-3 (MPEG-1 Audio) and ISO/IEC 13818-3. This repository does not include the text of those standards, nor the C source code or external libraries of reference implementations such as miniaudio / minimp3; the decoder follows the CC0 miniaudio / minimp3 lineage and its constant tables come from their public reference tables.
 - **Algorithms**: the filterbanks, MDCT, Huffman coding, quantisation and rate control used for MP3 encoding and decoding are public mathematical and engineering methods. Copyright generally protects specific code expression, not abstract algorithms, mathematical formulas or format ideas; the exact treatment varies by jurisdiction, and this note is not a legal guarantee.
 - **Patents**: to the author's knowledge, Fraunhofer's MP3 patent licensing program ended in 2017 and the principal MP3 patents have expired; to the author's knowledge there is no current patent pool requiring royalty payments, and no claim is made that this implementation falls under any valid patent. Patents are territorial and time-limited, so the author cannot guarantee the patent status in any country or region. For large-scale commercial distribution, hardware embedding or entry into patent-active markets, perform your own search or obtain legal advice.
@@ -194,7 +194,7 @@ These screenshots come from the bundled MP3 GUI labs (the Lazarus and Delphi pro
 
 ## About the author
 
-老张
+Lao Zhang
 
 Author of the Z foundation libraries; long-time Pascal / Delphi / FPC low-level component developer. This repository is a standalone MP3 component extracted from the author's own stack.
 
