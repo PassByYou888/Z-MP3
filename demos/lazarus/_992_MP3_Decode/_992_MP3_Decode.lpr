@@ -17,6 +17,7 @@ uses
   Interfaces, Forms, SysUtils,
   _992_MP3_Decode_Frm in '_992_MP3_Decode_Frm.pas' {_992_MP3_Decode_Form},
   _MP3_Demo_Common in '..\_MP3_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

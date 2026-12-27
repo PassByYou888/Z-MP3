@@ -17,6 +17,7 @@ uses
   Interfaces, Forms, SysUtils,
   _995_MP3_BitrateCurve_Frm in '_995_MP3_BitrateCurve_Frm.pas' {_995_MP3_BitrateCurve_Form},
   _MP3_Demo_Common in '..\_MP3_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

@@ -17,6 +17,7 @@ uses
   Interfaces, Forms, SysUtils,
   _994_MP3_SimdLab_Frm in '_994_MP3_SimdLab_Frm.pas' {_994_MP3_SimdLab_Form},
   _MP3_Demo_Common in '..\_MP3_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

@@ -20,6 +20,7 @@ uses
   Interfaces, Forms, SysUtils,
   _990_MP3_HelloWorld_Frm in '_990_MP3_HelloWorld_Frm.pas' {_990_MP3_HelloWorld_Form},
   _MP3_Demo_Common in '..\_MP3_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

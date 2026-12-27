@@ -10,6 +10,7 @@ object _990_MP3_HelloWorld_Form: T_990_MP3_HelloWorld_Form
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -22,6 +23,7 @@ object _990_MP3_HelloWorld_Form: T_990_MP3_HelloWorld_Form
     Height = 32
     Caption = 'Z-Mp3 Hello World'
     Font.Height = -24
+    Font.Quality = fqCleartypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -63,6 +65,7 @@ object _990_MP3_HelloWorld_Form: T_990_MP3_HelloWorld_Form
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -16
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Consolas'
     Font.Style = []
     ParentFont = False

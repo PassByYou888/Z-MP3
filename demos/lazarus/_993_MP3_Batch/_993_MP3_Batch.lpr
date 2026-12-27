@@ -17,6 +17,7 @@ uses
   Interfaces, Forms, SysUtils,
   _993_MP3_Batch_Frm in '_993_MP3_Batch_Frm.pas' {_993_MP3_Batch_Form},
   _MP3_Demo_Common in '..\_MP3_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;
